@@ -104,10 +104,59 @@ void consultas() {
 }
 
 void insertar_actividad() {
+	cout << "Introduce el codigo: ";
+	cin >> actividades[contador_actividades].codigo_actividad;
+	cin.ignore(); //se utiliza para limpiar el 'enter' y que funcionen los getline
 	
+	cout << "Introduce el nombre de la actividad: ";
+	getline(cin, actividades[contador_actividades].nombre);
+	cout << "Introduce el nombre del Monitor: ";
+	getline(cin, actividades[contador_actividades].monitor);
+	cout << "Introduce el horario: ";
+	getline(cin, actividades[contador_actividades].horario);
+	
+	cout << "Introduce el precio para los universitarios: ";
+	cin >> actividades[contador_actividades].precio[0];
+	cout << "Introduce el precio para los adultos: ";
+	
+	cin >> actividades[contador_actividades].precio[1];
+	cout << "Introduce el precio para los ancianos: ";
+	
+	cin >> actividades[contador_actividades].precio[2];
+	actividades[contador_actividades].numero_inscritos = 0;
+	contador_actividades++;
+	
+	cout << "Actividad creada correctamente" << endl;
 }
 void inscribir_usuario() {
-	cout << "Hola desde inscribir usuario" << endl; //Los hola son de prueba para ver que funciona
+	int codigo_actividad_inscripcion;
+	int tipo_usuario;
+	
+	cout << "Introduce el codigo de la actividad a inscribir: ";
+	cin >> codigo_actividad_inscripcion;
+	
+	for (int i = 0; i <= contador_actividades; i++) {
+		if (actividades[i].codigo_actividad == codigo_actividad_inscripcion) {
+			if (actividades[i].numero_inscritos >= actividades[i].numero_plazas){
+				cout << "La clase está completa";
+			}
+			else {
+				cout << "Introduce el tipo de usuario que eres (1. universitario, 2. adulto o 3. senior): ";
+				cin >> tipo_usuario;
+				
+				if (tipo_usuario == 1) {
+					cout << "El precio de la clase es de " << actividades[i].precio[0] << " €";
+				}
+				else if (tipo_usuario == 2) {
+					cout << "El precio de la clase es de " << actividades[i].precio[1] << " €";
+				}
+				else {
+					cout << "El precio de la clase es de " << actividades[i].precio[2] << " €";
+				}
+				actividades[i].numero_inscritos++;
+			}
+		}
+	}
 }
 void modificar_precio() {
 	cout << "Hola desde modificar precio" << endl;
